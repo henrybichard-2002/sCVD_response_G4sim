@@ -1,0 +1,18 @@
+name: val_xray_lo
+particle: gamma
+incident:
+  columns_mev:
+  - - 0.0295
+    - 0.0305
+  - - 0.0495
+    - 0.0505
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.01
+histories_per_column: 5000000
+direction:
+- 0
+- 0
+- 1

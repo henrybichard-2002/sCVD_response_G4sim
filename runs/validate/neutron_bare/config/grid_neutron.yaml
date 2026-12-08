@@ -1,0 +1,24 @@
+name: val_neutron
+particle: neutron
+incident:
+  columns_mev:
+  - - 7.9875
+    - 8.0125
+  - - 9.9875
+    - 10.0125
+  - - 11.9875
+    - 12.0125
+  - - 13.9875
+    - 14.0125
+  - - 15.4875
+    - 15.5125
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.01
+histories_per_column: 5000000
+direction:
+- 0
+- 0
+- 1

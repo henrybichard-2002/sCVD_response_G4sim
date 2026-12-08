@@ -103,6 +103,10 @@ def build_matrix(
     from .config import Grid
 
     grid = Grid.from_yaml(run_dir / "config" / grid_name)
+    if grid.inc_edges is None:
+        raise ValueError(
+            "grid has non-contiguous columns (columns_mev); no matrix can be built"
+        )
 
     n_dep = len(grid.dep_edges) - 1
     n_inc = grid.n_columns

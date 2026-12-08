@@ -5,13 +5,16 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Bulky, re-creatable run outputs (config/plots/report stay tracked)
-runs/*/events/
-runs/*/logs/
-runs/*/matrix/
+# Bulky, re-creatable run outputs (config/plots/report stay tracked);
+# ** also covers the nested validation runs under runs/validate/.
+runs/**/events/
+runs/**/logs/
+runs/**/matrix/
 
-# Fetched nuclear data libraries (tools/fetch-hp-library recreates them)
+# Fetched nuclear data libraries (tools/fetch-hp-library recreates them);
+# the small validation reference tables stay tracked.
 data/nuclear/*/
+!data/nuclear/reference/
 
 # Raw DAQ captures
 *.pdaq

@@ -18,7 +18,9 @@ def load_yaml(path: str | Path) -> dict:
 class Grid:
     name: str
     particle: str
-    inc_edges: np.ndarray  # MeV, len = n_columns + 1
+    columns: list[tuple[float, float]]  # (elo, ehi) MeV per column
+    inc_edges: np.ndarray | None  # MeV, len = n_columns + 1; None if the
+    # columns are non-contiguous (validation grids) - no matrix then
     dep_edges: np.ndarray  # MeV
     sampling: str  # uniform | centre
     histories_per_column: int
@@ -29,12 +31,19 @@ class Grid:
         cfg = load_yaml(path)
         inc = cfg["incident"]
         dep = cfg["deposited"]
-        n_inc = int(round((inc["emax_mev"] - inc["emin_mev"]) / inc["bin_mev"]))
         n_dep = int(round((dep["emax_mev"] - dep["emin_mev"]) / dep["bin_mev"]))
+        if "columns_mev" in inc:
+            columns = [(float(lo), float(hi)) for lo, hi in inc["columns_mev"]]
+            inc_edges = None
+        else:
+            n_inc = int(round((inc["emax_mev"] - inc["emin_mev"]) / inc["bin_mev"]))
+            inc_edges = np.linspace(inc["emin_mev"], inc["emax_mev"], n_inc + 1)
+            columns = list(zip(inc_edges[:-1], inc_edges[1:]))
         return cls(
             name=cfg["name"],
             particle=cfg["particle"],
-            inc_edges=np.linspace(inc["emin_mev"], inc["emax_mev"], n_inc + 1),
+            columns=columns,
+            inc_edges=inc_edges,
             dep_edges=np.linspace(dep["emin_mev"], dep["emax_mev"], n_dep + 1),
             sampling=inc.get("sampling", "uniform"),
             histories_per_column=int(cfg["histories_per_column"]),
@@ -43,7 +52,7 @@ class Grid:
 
     @property
     def n_columns(self) -> int:
-        return len(self.inc_edges) - 1
+        return len(self.columns)
 
 
 def detector_commands(det: dict) -> list[str]:

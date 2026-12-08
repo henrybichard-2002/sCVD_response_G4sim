@@ -1,0 +1,14 @@
+{
+  "grid": "val_xray_lo",
+  "particle": "gamma",
+  "n_columns": 2,
+  "histories_per_column": 5000000,
+  "columns_run": 0,
+  "columns_skipped": 2,
+  "wall_s": 0.0,
+  "finished": "2026-12-08T06:27:04",
+  "geometry_hash": "3a48d1c2e04967a0",
+  "physics_list": "QGSP_BIC_HP_EMZ+G4IonElasticPhysics+StepLimiter",
+  "hp_library": "/home/Romulus1/miniconda3/envs/b7-geant4/share/Geant4/data/NDL4.7.1",
+  "beam_area_cm2": 4.6225
+}

@@ -129,7 +129,7 @@ def run_grid(
         if (events_dir / f"{prefix}.json").exists():
             n_skipped += 1
             continue
-        elo, ehi = grid.inc_edges[i], grid.inc_edges[i + 1]
+        elo, ehi = grid.columns[i]
         if grid.sampling == "centre":
             elo = ehi = 0.5 * (elo + ehi)
         macro = MACRO_TEMPLATE.format(

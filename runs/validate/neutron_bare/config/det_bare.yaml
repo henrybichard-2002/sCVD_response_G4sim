@@ -1,0 +1,43 @@
+name: b7_placeholder
+crystal:
+  material: diamond
+  density_g_cm3: 3.515
+  size_xy_mm: 4.5
+  thickness_mm: 0.5
+electrodes:
+  size_xy_mm: 4.0
+  layers:
+  - material: Au
+    thickness_nm: 100
+    placeholder: true
+  - material: Cr
+    thickness_nm: 50
+    placeholder: true
+dead_layers:
+  front_um: 0.0
+  back_um: 0.0
+  lateral_um: 0.0
+carrier:
+  material: FR4
+  thickness_mm: 0.001
+  placeholder: true
+housing:
+  material: G4_Al
+  front_wall_mm: 0.001
+  front_wall_placeholder: true
+  side_wall_mm: 0.001
+  back_wall_mm: 0.001
+  wall_placeholder: true
+  inner_gap_mm: 2.0
+  inner_gap_placeholder: true
+window:
+  enabled: false
+  material: G4_MYLAR
+  thickness_um: 25.0
+  placeholder: true
+world:
+  material: G4_AIR
+simulation:
+  step_limit_um: 5.0
+  cut_um: 1.0
+  beam_margin_mm: 2.0

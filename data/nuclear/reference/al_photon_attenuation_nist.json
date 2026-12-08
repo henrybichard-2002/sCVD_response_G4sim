@@ -1,0 +1,13 @@
+{
+  "source": "NIST X-Ray Mass Attenuation Coefficients, Aluminum Z=13 (Hubbell & Seltzer), https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z13.html",
+  "note": "mu/rho is total attenuation WITH coherent (Rayleigh) scattering. Rayleigh-scattered photons keep their energy and are mostly forward, so a full-energy-transmission measurement sits slightly above exp(-mu rho t); the 5% tolerance of validation check 5 covers this.",
+  "density_g_cm3": 2.699,
+  "mu_over_rho_cm2_g": {
+    "30": 1.128,
+    "40": 0.5685,
+    "50": 0.3681,
+    "60": 0.2778,
+    "80": 0.2018,
+    "100": 0.1704
+  }
+}

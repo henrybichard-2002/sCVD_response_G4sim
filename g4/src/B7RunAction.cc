@@ -62,11 +62,19 @@ void B7RunAction::EndOfRunAction(const G4Run* run) {
   for (int tid = 0; tid < 1024; ++tid) {
     const std::string wp = WorkerPath(tid);
     if (!fs::exists(wp)) continue;
-    std::ifstream in(wp, std::ios::binary);
-    out << in.rdbuf();
-    in.close();
-    bytes += fs::file_size(wp);
+    const auto size = fs::file_size(wp);
+    if (size > 0) {
+      // Note: `out << in.rdbuf()` on an empty file would set failbit on
+      // `out` and silently drop every later worker file.
+      std::ifstream in(wp, std::ios::binary);
+      out << in.rdbuf();
+      bytes += size;
+    }
     fs::remove(wp);
+  }
+  if (!out.good()) {
+    G4Exception("B7RunAction::EndOfRunAction", "b7merge", FatalException,
+                "merged event file write failed");
   }
   out.close();
 
