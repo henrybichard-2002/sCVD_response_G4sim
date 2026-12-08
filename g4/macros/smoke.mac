@@ -1,0 +1,29 @@
+# Smoke test: 14 MeV neutrons on the placeholder geometry, few-thousand events.
+/control/verbose 0
+/run/verbose 1
+
+# EM options for soft X-rays, and the NRESP71 12C breakup model (design 6.2).
+/process/em/fluo true
+/process/em/auger true
+/process/em/pixe true
+/process/had/particle_hp/use_NRESP71_model true
+
+/run/numberOfThreads 8
+
+# Geometry: defaults in B7Config match config/detector/b7_placeholder.yaml.
+/b7/out/dir g4/build/smoke
+/b7/out/prefix smoke_n14
+
+/run/initialize
+/run/setCutForRegion CrystalRegion 1 um
+
+/b7/gun/mode grid
+/b7/gun/particle neutron
+/b7/gun/eminMeV 14.0
+/b7/gun/emaxMeV 14.0
+/b7/gun/halfSizeMm 8.0
+/b7/gun/z0Mm -50.0
+/b7/gun/direction 0 0 1
+
+/random/setSeeds 12345 1
+/run/beamOn 200000
