@@ -73,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--daq", required=True)
     p.add_argument("--pulse", default="config/pulse/template_analytic.yaml")
     p.add_argument("--matrix", action="append", default=[], metavar="KIND=NPZ")
+    p.add_argument("--resolution", nargs=2, type=float,
+                   metavar=("NOISE_KEV", "RELATIVE"),
+                   help="apply Gaussian resolution to the matrices")
     p.add_argument("--out", help="write both spectra to this npz")
     p.add_argument("--seed", type=int, default=0)
 
@@ -82,6 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pulse", default="config/pulse/template_analytic.yaml")
     p.add_argument("--matrix", action="append", default=[],
                    metavar="KIND=NPZ", help="neutron=..., gamma=..., xray=...")
+    p.add_argument("--resolution", nargs=2, type=float,
+                   metavar=("NOISE_KEV", "RELATIVE"),
+                   help="apply Gaussian resolution to the matrices")
     p.add_argument("--duration", type=float, help="override live_time_s")
     p.add_argument("--out", help="write spectra + pulse list npz here")
     p.add_argument("--seed", type=int, default=0)
@@ -215,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
         for spec in args.matrix:
             kind, _, path = spec.partition("=")
             matrices[kind] = ResponseMatrix.load(path)
+        if args.resolution:
+            matrices = {k: rm.with_resolution(*args.resolution)
+                        for k, rm in matrices.items()}
         daq = DaqSettings.from_yaml(load_yaml(args.daq))
         pulse_cfg = load_yaml(args.pulse)
         template = PulseTemplate.from_yaml(pulse_cfg, daq.sample_interval_ns)
@@ -238,6 +247,9 @@ def main(argv: list[str] | None = None) -> int:
         for spec in args.matrix:
             kind, _, path = spec.partition("=")
             matrices[kind] = ResponseMatrix.load(path)
+        if args.resolution:
+            matrices = {k: rm.with_resolution(*args.resolution)
+                        for k, rm in matrices.items()}
         comp_cfg = load_yaml(args.components)
         daq = DaqSettings.from_yaml(load_yaml(args.daq))
         pulse_cfg = load_yaml(args.pulse)

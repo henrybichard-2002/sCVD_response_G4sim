@@ -1,0 +1,50 @@
+# Scenario with rates calibrated to measured run 02092026_Steady90kV40mA_0000
+# (24275 s, trigger 18.763 c/s, ROI 3.017 c/s). Use with
+# config/daq/picodaq_run0209.yaml (per-run gain 98.2 mV/MeV: this acquisition
+# sits in the low-gain state, see docs/notes/decisions.md "Two gain states").
+# Method: the 375-1000 mV ROI sees only D-T neutrons, so
+# phi_DT = roi_rate / eff_roi(DT) with eff_roi from the production neutron
+# matrix folded with the D-T gaussian and 1.40 % resolution (4.600e-4 cm^2 at
+# gain 98.2). The leftover trigger rate (18.763 - phi_DT * eff_trig(DT)) is
+# split 1:1 between D-D and activation gammas - their individual rates are
+# NOT constrained by the two measured numbers (documented guess, placeholder);
+# this does not affect the 3.75-10 MeV shape check, which is D-T only.
+# Bremsstrahlung never crosses the 50 mV trigger and keeps its placeholder
+# rate. The D-T width 0.05 MeV is a physical thick-target estimate, not the
+# 0.3 MeV placeholder: the measured peak width is already accounted for by
+# the fitted 1.40 % resolution (which lumps the residual incident spread).
+name: calibrated_90kV40mA
+live_time_s: 24274.9
+
+components:
+  - name: dt_neutrons
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 14.1, sigma_mev: 0.05}
+    geometry: parallel
+    fluence_rate_cm2_s: 6558.0     # = 3.0169 / 4.600e-4, from measurement
+    placeholder: false
+
+  - name: dd_neutrons
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 2.45, sigma_mev: 0.1}
+    geometry: parallel
+    fluence_rate_cm2_s: 5929.0     # placeholder 1:1 split of leftover rate
+    placeholder: true
+
+  - name: bremsstrahlung
+    particle: gamma
+    spectrum: {kind: kramers, endpoint_kev: 90.0,
+               filter: {material: G4_Al, thickness_mm: 1.0}}
+    geometry: parallel
+    fluence_rate_cm2_s: 1.0e5      # placeholder (no triggers above 50 mV)
+    placeholder: true
+
+  - name: activation_gammas
+    particle: gamma
+    spectrum:
+      kind: lines
+      lines_mev:  [0.844, 1.014, 1.369, 1.779, 2.754]
+      intensities: [0.2,   0.1,   0.2,   0.3,   0.2]   # placeholder mix
+    geometry: parallel
+    fluence_rate_cm2_s: 5929.0     # placeholder 1:1 split of leftover rate
+    placeholder: true

@@ -1,0 +1,39 @@
+# Reference mixed-field scenario for the pulse-train model and the field source
+# mode: IEC D-T/D-D source at ~90 kV, 40 mA. Rates are per-component pulse or
+# fluence rates AT THE DETECTOR and are placeholders until the owner supplies
+# values or agrees to derive them from measured count rates (design section 10).
+name: reference_90kV40mA
+live_time_s: 60.0
+
+components:
+  - name: dt_neutrons
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 14.1, sigma_mev: 0.3}
+    geometry: parallel
+    fluence_rate_cm2_s: 1.0e4      # placeholder
+    placeholder: true
+
+  - name: dd_neutrons
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 2.45, sigma_mev: 0.1}
+    geometry: parallel
+    fluence_rate_cm2_s: 1.0e3      # placeholder
+    placeholder: true
+
+  - name: bremsstrahlung
+    particle: gamma
+    spectrum: {kind: kramers, endpoint_kev: 90.0,
+               filter: {material: G4_Al, thickness_mm: 1.0}}
+    geometry: parallel
+    fluence_rate_cm2_s: 1.0e5      # placeholder
+    placeholder: true
+
+  - name: activation_gammas
+    particle: gamma
+    spectrum:
+      kind: lines
+      lines_mev:  [0.844, 1.014, 1.369, 1.779, 2.754]
+      intensities: [0.2,   0.1,   0.2,   0.3,   0.2]   # placeholder mix 27Mg/24Na/28Al
+    geometry: parallel               # or isotropic_from: housing
+    fluence_rate_cm2_s: 1.0e3      # placeholder
+    placeholder: true

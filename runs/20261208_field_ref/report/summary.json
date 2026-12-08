@@ -1,0 +1,14 @@
+{
+  "mode": "field",
+  "live_time_s": 60.0,
+  "primary_rates_hz": {
+    "dt_neutrons": 46224.99999999999,
+    "dd_neutrons": 4622.5,
+    "bremsstrahlung": 462249.99999999994,
+    "activation_gammas": 4622.5
+  },
+  "total_rate_hz": 517719.99999999994,
+  "histories": 31072555,
+  "beam_area_cm2": 4.6225,
+  "finished": "2026-12-08T10:18:57"
+}

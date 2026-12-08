@@ -40,10 +40,25 @@ and build-matrix refuses to mix hashes.
 
 ## Gain and resolution defaults (Task 9)
 From `gain-trend` over 30 measured runs with a fitted 8.3 MeV alpha peak:
-gain 106.03 mV/MeV at zero rate (stored DAQ axis assumes 100), slope
-2.28e-4 mV/MeV per c/s - negligible at the ~20 c/s of the present data, so
-the empirical gain function defaults to a constant; relative resolution
+gain 106.03 mV/MeV (stored DAQ axis assumes 100); relative resolution
 sigma/E = 1.40 % at the peak (one peak constrains one point:
 `with_resolution(noise_kev=0, relative=0.0140)` is the default suggestion).
 Caveat: the peak energy assumed 8.299 MeV (14.0 MeV neutrons); the actual
 D-T mean energy at the detector angle shifts gain by up to ~1 %.
+
+## Two gain states, not a rate slope (Tasks 9-10 revision)
+The per-run alpha centroids are bimodal, not a linear trend in rate:
+~882 mV in every short run taken after a warm-up (15/18/25 Sep, 123-2253
+c/s) and ~820 mV dominating the 02-03 Sep overnight steady acquisition
+(18 c/s) - a 7.3 % lower amplitude state. The gain-trend linear fit
+(intercept 106.03, slope 2.28e-4 mV/MeV/cps) is a mis-specified model of
+this bimodality; the slope is NOT evidence of a rate effect. Both states
+coexist in one spectrum: the cumulative 02092026 file shows two resolved
+peaks (820/895 mV), and even the clean 15092026 run carries a ~40 % low-side
+shoulder at 92.7 % relative amplitude. Consistent with a charge-collection /
+polarisation state that settles after warm-up (the 18 Sep runs note "5 min
+warmup"). Consequences: use the per-run gain fitted from that run's own
+alpha peak (98.2 mV/MeV for the 0209 acquisition, 106.0 for the later
+campaigns); the empirical gain-vs-rate hook in the pulse-train model stays
+a constant; modelling the second amplitude state (e.g. a two-component
+response or a CCE tail) is future work for the owner, flagged in check 8.

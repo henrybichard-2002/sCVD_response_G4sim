@@ -1,0 +1,13 @@
+name: xray_1-100keV_1keV
+particle: gamma            # soft X-rays are photons; separate grid for the keV range
+incident:
+  emin_mev: 0.001
+  emax_mev: 0.100
+  bin_mev: 0.001           # 99 columns
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.010
+histories_per_column: 1000000
+direction: [0, 0, 1]

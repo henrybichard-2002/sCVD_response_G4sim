@@ -1,0 +1,10 @@
+{
+  "grid": "config/grids/xray_1-100keV_1keV.yaml",
+  "detector": "config/detector/b7_placeholder.yaml",
+  "histories_per_column": 1000000,
+  "threads": 30,
+  "base_seed": 20261208,
+  "git_commit": "59f8cb7276f6e14a182c00a1a128cb648443e430",
+  "b7sim": "/home/Romulus1/B7Response/g4/build/b7sim",
+  "started": "2026-12-08T10:05:32"
+}

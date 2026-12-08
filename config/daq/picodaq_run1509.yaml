@@ -1,0 +1,14 @@
+# PicoDAQ (picodaq_v2.4) pulse-analysis settings as used in the measured runs.
+# Mirrors core/analysis.hpp semantics; see design 2 and 6.3.
+name: picodaq_run1509
+trigger_mv: 25.0
+pulse_window_ns: 2048        # channel a_pulse window [ns]
+pre_trigger_ns: 512          # placeholder: owner to confirm the pre/post split
+post_trigger_ns: 1536        # placeholder
+sample_interval_ns: 0.8      # placeholder: owner to confirm
+merge_ns: 32                 # placeholder: joins quick re-crossings
+rearm_ns: 1000               # placeholder: scope re-arm after capture
+gain_mv_per_mev: 106.03      # fitted to the 8.3 MeV alpha peak (gain-trend);
+                             # the stored DAQ energy axis assumes 100 mV/MeV
+noise_sigma_mv: 2.0          # placeholder electronic noise, fit to data later
+roi_mv: [749.78, 999.87]

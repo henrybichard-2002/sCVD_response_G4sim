@@ -1,0 +1,33 @@
+{
+  "matrix": "response_matrix_neutron_neutron_1-16MeV_25keV.npz",
+  "gain_mv_per_mev": 106.03,
+  "resolution_relative": 0.014,
+  "ph_window_mv": [
+    375.0,
+    1000.0
+  ],
+  "ph_window_mev": [
+    3.5367,
+    9.4313
+  ],
+  "windows": {
+    "roi375-1000mV_inc13-15MeV_flat": {
+      "eff_cm2": 0.00047033602701367604,
+      "err_cm2": 7.071469277932421e-07
+    },
+    "roi375-1000mV_DT14.1": {
+      "eff_cm2": 0.000492302508073784,
+      "err_cm2": 2.4078209884374306e-06
+    },
+    "roi375-1000mV_inc1-16MeV_flat": {
+      "eff_cm2": 0.00017116625916907194,
+      "err_cm2": 1.6166820969407513e-07
+    }
+  },
+  "counts_to_fluence_example": {
+    "roi_counts": 1000,
+    "live_time_s": 300,
+    "fluence_cm2": 2031271.3902528496,
+    "fluence_rate_cm2_s": 6770.904634176165
+  }
+}

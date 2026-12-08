@@ -1,4 +1,4 @@
-# Validation notes (Task 5, checks 1-5)
+# Validation notes (checks 1-8)
 
 Date: 2026-12-08. Runs: `runs/validate/` (bare-detector neutron columns at
 8/10/12/14/15.5 MeV x 5e6 histories; X-ray columns 30/50 keV x 5e6 and
@@ -63,3 +63,50 @@ stats+10 %+2 % tolerance). G4NDL 4.7.1 follows JEFF-3.3, which carries a
 smaller 3-alpha sum than JEFF-4.0; the 2025 TANGRA measurement also finds
 the evaluations high. The HP-library comparison in Task 10 will quantify
 this for the 14 MeV column.
+
+## Check 6 (pulse-train Poisson expectations)
+
+Covered by unit tests (`tests/test_pulsetrain.py`): at 20 c/s the spectrum
+equals the single-event spectrum and pile-up < 1e-3; at high rate pile-up
+and dead-time fractions follow the analytic Poisson expectations.
+
+## Check 7 (field mode vs matrix route): pass
+
+180 s GEANT4 field run of the reference scenario (`runs/20261208_field_ref180`,
+~9.3e7 primaries) analysed at true event times, against the pulse-train fed
+by the production matrices with the same components and rates
+(`results/check7/`): 2978 vs 2948 triggers (0.4 sigma); spectrum
+chi2/dof = 93.4/80 = 1.17 (p ~ 0.14). A first 60 s run differed by 2.4 sigma
+in trigger count; its per-component deposit counts were all within 2 sigma
+of the matrix-route expectation (DT +0.3, DD -1.8, brems +0.4,
+activation +0.3), i.e. opposite-sign fluctuations, resolved by the 3x
+longer run.
+
+## Check 8 (vs measured spectra): residuals reported
+
+Primary comparison: `15092026_90kV40mA_ChanAspectrum_1440` (6518 s,
+1249 c/s, trigger 25 mV, single clean gain state), scenario
+`config/components/calibrated_1509.yaml` with phi_DT = 1.397e5 n/cm^2/s
+from the measured 750-1000 mV ROI rate (18.46 c/s / 1.3215e-4 cm^2).
+
+- Alpha-peak centroid: simulated 889.2 mV vs measured 882.6 mV (+0.74 %).
+- Peak width: simulated 1.22 % vs measured 1.60 % relative.
+- 3.75-10 MeV band: absolute rate ratio sim/meas = 0.89; trigger rate
+  1258 vs 1249 c/s (calibrated).
+- Largest residual: a measured shoulder at 7.1-8.1 MeV deposited
+  (760-850 mV) on the low side of the alpha peak, up to ~14x the simulated
+  level there, holding ~40 % of the peak-region counts. This is the second
+  amplitude state described in docs/notes/decisions.md ("Two gain states"):
+  a detector/electronics population at ~92.7 % relative amplitude, absent
+  from the model (the model assumes complete charge collection and a single
+  gain). The elastic bump, the 3-alpha band and the valley levels otherwise
+  track the measurement on the overlay
+  (`results/check8/compare_15092026_ChanAspectrum_1440.png`).
+
+Secondary: `02092026_Steady90kV40mA_0000` (24275 s steady run) contains
+BOTH amplitude states as two resolved peaks (~820 and ~895 mV), so no
+single-gain simulation can reproduce its peak region; rates were
+nevertheless calibrated (ROI 3.016 c/s measured vs 3.005 simulated) and the
+sub-peak spectrum tracks. Per design, check 8 reports residuals without a
+quantitative target (placeholder housing); the two-state amplitude
+behaviour is the main actionable finding for the owner.

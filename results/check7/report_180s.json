@@ -1,0 +1,31 @@
+{
+  "triggers_field": 2978,
+  "triggers_train": 2948,
+  "pileup_fraction_field": 0.0,
+  "pileup_fraction_train": 0.0,
+  "chi2": 93.4,
+  "ndof": 80,
+  "chi2_per_dof": 1.17,
+  "component_info_train": {
+    "dt_neutrons": {
+      "rate_hz": 27.21868422770171,
+      "efficiency_cm2": 0.002721868422770171,
+      "placeholder": true
+    },
+    "dd_neutrons": {
+      "rate_hz": 2.9593805527090944,
+      "efficiency_cm2": 0.0029593805527090944,
+      "placeholder": true
+    },
+    "bremsstrahlung": {
+      "rate_hz": 694.2564705922473,
+      "efficiency_cm2": 0.006942564705922472,
+      "placeholder": true
+    },
+    "activation_gammas": {
+      "rate_hz": 3.7973837499999994,
+      "efficiency_cm2": 0.0037973837499999993,
+      "placeholder": true
+    }
+  }
+}

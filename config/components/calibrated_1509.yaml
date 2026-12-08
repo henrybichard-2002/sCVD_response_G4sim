@@ -1,0 +1,46 @@
+# Scenario calibrated to measured run 15092026_90kV40mA_ChanAspectrum_1440
+# (6518 s, detector 4.7 cm from the reactor surface, trigger 25 mV,
+# ROI 750-1000 mV, trigger rate 1249.25 c/s, ROI rate 18.460 c/s).
+# Use with config/daq/picodaq_run1509.yaml (gain 106.03, single clean gain
+# state). phi_DT = roi_rate / eff_roi(DT) = 18.460 / 1.3215e-4 cm^2.
+# The leftover trigger rate (1249 - 268 c/s) is far too large to be D-D
+# (it would need ~1.9x the D-T fluence): it is unidentified low-energy
+# background (room-return neutrons, structure activation, sub-MeV deposits)
+# represented here by the D-D + activation placeholders split 1:1. It
+# contributes nothing above ~2.5 MeV deposited, so the check-8 band
+# (3.75-10 MeV) and the alpha peak are D-T only either way.
+name: calibrated_1509
+live_time_s: 6517.9
+
+components:
+  - name: dt_neutrons
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 14.1, sigma_mev: 0.05}
+    geometry: parallel
+    fluence_rate_cm2_s: 139689.0   # = 18.45983 / 1.3215e-4, from measurement
+    placeholder: false
+
+  - name: low_energy_bg_n
+    particle: neutron
+    spectrum: {kind: gaussian, mean_mev: 2.45, sigma_mev: 0.1}
+    geometry: parallel
+    fluence_rate_cm2_s: 261780.0   # placeholder stand-in for unidentified bg
+    placeholder: true
+
+  - name: bremsstrahlung
+    particle: gamma
+    spectrum: {kind: kramers, endpoint_kev: 90.0,
+               filter: {material: G4_Al, thickness_mm: 1.0}}
+    geometry: parallel
+    fluence_rate_cm2_s: 1.0e5      # placeholder (no triggers above 25 mV)
+    placeholder: true
+
+  - name: activation_gammas
+    particle: gamma
+    spectrum:
+      kind: lines
+      lines_mev:  [0.844, 1.014, 1.369, 1.779, 2.754]
+      intensities: [0.2,   0.1,   0.2,   0.3,   0.2]   # placeholder mix
+    geometry: parallel
+    fluence_rate_cm2_s: 261780.0   # placeholder stand-in for unidentified bg
+    placeholder: true

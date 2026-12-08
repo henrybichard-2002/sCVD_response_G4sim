@@ -225,6 +225,7 @@ def field_compare(
         "component_info_train": info,
     }
     if out_npz:
+        Path(out_npz).parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(out_npz, edges_mv=edges_mv, spectrum_field=s_field,
                             spectrum_train=s_train, report=json.dumps(report))
     return report

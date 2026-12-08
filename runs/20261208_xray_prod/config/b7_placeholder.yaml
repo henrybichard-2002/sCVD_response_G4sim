@@ -1,0 +1,49 @@
+# CIVIDEC B7 geometry. Every value with "placeholder: true" is a guess to be
+# replaced from the datasheet/drawing; see README table. Units: mm unless noted.
+name: b7_placeholder
+
+crystal:
+  material: diamond            # natural carbon: 98.9% 12C, 1.1% 13C
+  density_g_cm3: 3.515
+  size_xy_mm: 4.5
+  thickness_mm: 0.5
+
+electrodes:                    # both faces
+  size_xy_mm: 4.0
+  layers:                      # outermost first
+    - {material: Au, thickness_nm: 100, placeholder: true}
+    - {material: Cr, thickness_nm: 50, placeholder: true}
+
+dead_layers:                   # inactive diamond, subtracted from active volume
+  front_um: 0.0
+  back_um: 0.0
+  lateral_um: 0.0
+
+carrier:
+  material: FR4                # alternative: alumina
+  thickness_mm: 1.6
+  placeholder: true
+
+housing:
+  material: G4_Al
+  front_wall_mm: 1.0
+  front_wall_placeholder: true
+  side_wall_mm: 2.0
+  back_wall_mm: 2.0
+  wall_placeholder: true
+  inner_gap_mm: 2.0            # air gap crystal front face -> front wall, placeholder
+  inner_gap_placeholder: true
+
+window:                        # optional thin front window; none by default
+  enabled: false
+  material: G4_MYLAR
+  thickness_um: 25.0
+  placeholder: true
+
+world:
+  material: G4_AIR             # or G4_Galactic
+
+simulation:
+  step_limit_um: 5.0           # step limiter in the crystal
+  cut_um: 1.0                  # production cuts in the crystal
+  beam_margin_mm: 2.0          # grid-source square extends this far beyond housing footprint
