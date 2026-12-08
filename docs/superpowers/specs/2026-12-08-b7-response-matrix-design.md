@@ -76,7 +76,7 @@ Anti-goals (failure even if it runs)
 
 ## 4. Constraints
 
-- GEANT4 runs on Linux (WSL Ubuntu), from conda-forge (`geant4` 11.4.x), in a new conda environment. Builds live on the
+- GEANT4 runs on Linux (WSL Ubuntu), from conda-forge (`geant4` 11.5.0, `noqt` build, with the G4NDL 4.7.1 data packages and HDF5), in a new conda environment. Builds live on the
   Linux filesystem for speed. The repository is `~/B7Response` in WSL, reachable from Windows via `\\wsl$\Ubuntu`.
 - 14 GB RAM in WSL: run with the particle-HP data loaded once (shared between threads); keep per-event output small.
 - The neutron incident grid must be able to equal the existing field grid (1 to 16 MeV, 0.025 MeV) for `compare`.
@@ -100,22 +100,57 @@ The owner picked approach 1 and asked for approach 2 to be carried out in parall
 
 ## 6. Design
 
-### 6.1 Repository layout
+### 6.1 Repository layout: one repository holds everything
+
+Everything belonging to the project lives under `~/B7Response` in WSL (reachable from Windows as
+`\\wsl$\Ubuntu\home\Romulus1\B7Response`): code, configuration, documents, copies of the measured data used,
+every run with its logs and outputs, and the curated results. Git tracks what is small and reproducible; bulky raw
+files stay in the tree but are git-ignored and are re-creatable from the tracked config.
 
 ```
 ~/B7Response/
-  README.md                    how to build, run, and what every placeholder is
-  environment.yml              conda env "b7-geant4": geant4, cmake, compilers, python deps
-  docs/superpowers/specs/      this document
-  g4/                          GEANT4 C++ application "b7sim"
-    CMakeLists.txt  src/  include/  macros/
-  src/b7response/              Python package (CLI "b7response")
-  config/                      YAML: detector.yaml, grids.yaml, components.yaml, daq.yaml
-  tests/                       pytest; a smoke test runs b7sim for a few thousand events
-  runs/                        outputs (git-ignored)
+  README.md                      build, run, placeholders, layout of a run folder
+  environment.yml                conda env "b7-geant4": geant4 11.5 (noqt), cmake, compilers, python deps
+  pyproject.toml                 python package b7response, CLI entry point
+  .gitignore                     see policy below
+  docs/
+    superpowers/specs/           design documents (this file)
+    superpowers/plans/           implementation plans
+    notes/                       decision log: physics list, HP library, NRESP model, geometry sources
+    slides/                      slide-deck source and exported figures (end of project)
+  g4/                            GEANT4 application b7sim: CMakeLists.txt, src/, include/, macros/; build/ ignored
+  src/b7response/                python package
+  config/
+    detector/                    b7_placeholder.yaml (every placeholder flagged), later b7_datasheet.yaml
+    grids/                       neutron_1-16MeV_25keV.yaml, gamma_0.1-3MeV_25keV.yaml, xray_1-100keV_1keV.yaml
+    components/                  reference_90kV40mA.yaml: component spectra and rates for the pulse-train model
+    daq/                         picodaq_default.yaml: threshold, pre/post window, sample interval, merge, re-arm
+    pulse/                       template_analytic.yaml, later template_measured.yaml
+  data/
+    measured/<run>/              copies of Analysis\DATA runs used here (all_datasets.npz + metadata.json, ~1 MB each)
+    measured/index.csv           one row per run: name, start, duration, trigger, ROI, mean rate, notes
+    traces/                      Picoscope single-pulse traces for the template
+    nuclear/                     IAEA HP libraries (ignored, fetched by a tool), cross-section tables for validation
+    detector/                    datasheet / drawings when supplied
+  runs/<YYYYMMDD_HHMM_name>/     one folder per simulation run
+    config/                      snapshot of every YAML used, geometry hash, git commit, physics list, HP library
+    logs/                        b7sim stdout/stderr per column, driver log, timing
+    events/                      per-column binary event files (ignored)
+    matrix/                      response_matrix_<particle>.npz + CSV (ignored; curated copy goes to results/)
+    plots/                       figures (tracked)
+    report/                      summary.json, validate report, efficiency tables (tracked)
+  results/                       curated final matrices, efficiency tables and figures referenced by the slides (tracked)
+  tests/                         pytest; smoke test runs b7sim for a few thousand events
+  tools/                         import-measured-data, fetch-hp-library, one-off scripts
 ```
 
-Git from the start; commits per task. The design doc is committed first.
+Git-ignore policy: `g4/build/`, `runs/*/events/`, `runs/*/logs/`, `runs/*/matrix/`, `data/nuclear/*/`, `*.pdaq`,
+`__pycache__`. Tracked: everything else, including `runs/*/config`, `runs/*/plots`, `runs/*/report`, `data/measured`
+and `results`. A run is complete only when its `report/summary.json` exists; the driver writes it last. The CLI
+command `import-data` copies measured runs from `C:\Users\Romul\Analysis\DATA` into `data/measured` and rebuilds
+`index.csv`, so comparisons never read from outside the repository.
+
+Git from the start; commits per task.
 
 ### 6.2 GEANT4 application `b7sim`
 
@@ -135,9 +170,15 @@ with different geometry cannot be mixed unnoticed.
 `G4HadronElasticPhysicsHP`; `G4HadronPhysicsQGSP_BIC_HP` (or `FTFP_BERT_HP`; builder's call, record it);
 `G4IonPhysics` + `G4IonElasticPhysics`; `G4StoppingPhysics`; thermal scattering off. Production cuts of 1 um in the
 crystal; a step limiter in the crystal (default 5 um) so ion energy deposition and escape are resolved. The
-particle-HP library is configurable through `G4PARTICLEHPDATA`: default is the G4NDL shipped with the conda package,
-with documented support for pointing at an IAEA-converted ENDF/B-VIII.0 or JEFF-3.3 library. Which library is used is
-recorded in the output.
+particle-HP library is configurable through `G4PARTICLEHPDATA` (older releases used `G4NEUTRONHPDATA`): default is the
+G4NDL 4.7.1 shipped with the conda package, with a `tools/fetch-hp-library` script for the IAEA-converted ENDF/B-VIII.0
+or JEFF-3.3 libraries (https://nds.iaea.org/geant4, unpacked into `data/nuclear/`, with the auxiliary G4NDL folders
+copied in as the IAEA instructions require). Which library is used is recorded in the output.
+
+**12C breakup.** GEANT4 contains a multistep model for 12C(n,n')3alpha and the (n,alpha) channels imported from the PTB
+code NRESP7.1, inside the particle-HP inelastic final states. It is off by default and is switched on with
+`/process/had/particle_hp/use_NRESP71_model true` in every macro; forum reports of the three-alpha channel being
+absent correspond to this flag being off. Validation check 4 confirms the alphas appear.
 
 **Source modes.**
 - `grid` (approach 1): one particle type; incident energy sampled uniformly within one bin (or at its centre);
@@ -235,10 +276,10 @@ data, results and limitations. Produced at the end, as a slide artifact unless t
 
 ## 8. Risks and mitigations
 
-- **12C* breakup in particle-HP.** GEANT4's HP final states may not produce 3 alphas for 12C(n,n')3alpha. The channel
-  tag exposes this immediately. Fallback, in order: try the alternative HP library; try the FTFP_BERT_HP list; as a
-  last resort route 12C* above 7.27 MeV through Fermi break-up in a custom final-state hook. The chosen remedy is
-  recorded in the README.
+- **12C* breakup in particle-HP.** With the NRESP7.1 model off, GEANT4 does not produce 3 alphas for 12C(n,n')3alpha.
+  The model is switched on (section 6.2) and the channel tag exposes any remaining problem immediately. Fallback, in
+  order: try the alternative HP library; try the FTFP_BERT_HP list; as a last resort route 12C* above 7.27 MeV through
+  Fermi break-up in a custom final-state hook. The chosen remedy is recorded in `docs/notes`.
 - **HP library choice** changes the 12C partial cross sections. Both G4NDL and an ENDF/B-VIII.0-based library are run
   for the 14 MeV column and the difference is reported.
 - **Run time.** Estimate: 600 neutron columns x 2e6 histories at tens of thousands of histories per second per thread
