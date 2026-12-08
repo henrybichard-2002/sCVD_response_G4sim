@@ -74,8 +74,12 @@ fluence with MLEM over the absolute matrices. Decisions:
   DAQ-ROI window, bounded to 2-13 % separation and <4.5 % width so the
   three-alpha edge cannot masquerade as a state.
 - **Channel b is a second detector** (count ratio 4.3, rate correlation
-  0.94), unfolded with the same placeholder B7 matrices until the owner
-  says what it is.
+  0.94); the owner confirmed (08 Dec) both channels are B7 diamonds of
+  the same geometry, so one set of matrices serves both.
+- Day-to-day processing moved to the standalone **~/DiamondAnalysis**
+  repository (package `diamond_analysis`, CLI `ddaq`): it consumes raw
+  PicoDAQ h5 plus the matrix npz from this repo and owns the unfolding /
+  analysis workflow. This repo stays the GEANT4 response-matrix producer.
 - **X-rays are refused**: <=120 keV deposits are below both triggers.
   Neutrons below ~2.3 MeV and gammas below ~0.8 MeV are reported as
   unconstrained (sensitivity < 5 % of max), not as zero flux.

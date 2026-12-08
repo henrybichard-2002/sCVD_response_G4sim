@@ -78,7 +78,7 @@
   "roi_efficiency_dt_cm2": 0.00011300943370777392,
   "dt_flux_peak_cm2_s": 379466.8456106368,
   "caveats": [
-    "both channels are unfolded with the B7 placeholder-geometry matrices; if this channel is not a B7 diamond its numbers do not apply",
+    "channels a and b are both B7 diamonds (owner-confirmed, Dec 2026); matrices use the placeholder housing geometry pending the datasheet",
     "x-ray (<=120 keV) deposits lie below the trigger: not constrained",
     "gamma matrix covers 0.1-3 MeV; higher-energy capture gammas are folded into the neutron/gamma bins that mimic them",
     "33220 counts above the fit window (discharge pickup / pileup) are excluded",

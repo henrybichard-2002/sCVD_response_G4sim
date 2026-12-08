@@ -13,8 +13,8 @@ b7response unfold data/measured/HighPowerConditioning08122026_10mm_run.h5 \
 The run: 11053 s high-power conditioning, generator power-stepping
 20-120 mA / 100-120 kV, actuator at 10 mm ("0 mm is at Pb12mm"), two
 active DAQ channels. The channels are **two different detectors** (rate
-correlation 0.94, count ratio ~4.3); both show diamond spectra and are
-unfolded with the B7 placeholder-geometry matrices.
+correlation 0.94, count ratio ~4.3) - owner-confirmed (Dec 2026) to both
+be B7 diamonds of the same geometry, so one set of matrices serves both.
 
 ## Forward model
 
@@ -34,7 +34,7 @@ unfolded with the B7 placeholder-geometry matrices.
 
 | | channel a | channel b |
 |---|---|---|
-| neutron flux above 2.3 (2.6) MeV | 3.89e5 cm^-2 s^-1 | 1.06e5 cm^-2 s^-1 |
+| neutron flux above 2.3 (2.6) MeV | 3.89e5 cm^-2 s^-1 | 9.84e4 cm^-2 s^-1 |
 | DT band 13-15.5 MeV | 2.18e5 | 6.13e4 |
 | DT line position | 13.9-14.1 MeV | 13.9-14.1 MeV |
 | D-D band 2-3 MeV (weak) | 5.1e4 | 1.2e4 |

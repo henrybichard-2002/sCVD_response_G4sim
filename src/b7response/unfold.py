@@ -438,8 +438,8 @@ def write_outputs(res: UnfoldResult, out_dir: str | Path,
             arrays["dt_flux_cm2_s"] = roi_smooth / eff_roi
             summary["dt_flux_peak_cm2_s"] = float(arrays["dt_flux_cm2_s"].max())
     summary["caveats"] = [
-        "both channels are unfolded with the B7 placeholder-geometry matrices;"
-        " if this channel is not a B7 diamond its numbers do not apply",
+        "channels a and b are both B7 diamonds (owner-confirmed, Dec 2026);"
+        " matrices use the placeholder housing geometry pending the datasheet",
         "x-ray (<=120 keV) deposits lie below the trigger: not constrained",
         "gamma matrix covers 0.1-3 MeV; higher-energy capture gammas are"
         " folded into the neutron/gamma bins that mimic them",
