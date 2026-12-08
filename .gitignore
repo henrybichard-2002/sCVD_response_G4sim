@@ -18,3 +18,6 @@ data/nuclear/*/
 
 # Raw DAQ captures
 *.pdaq
+
+# Windows alternate-data-stream droppings
+*Zone.Identifier

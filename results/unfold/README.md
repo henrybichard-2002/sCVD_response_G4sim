@@ -1,0 +1,60 @@
+# Unfolded incident spectra (run HighPowerConditioning08122026_10mm)
+
+Produced by `b7response unfold` (MLEM over the absolute response matrices;
+see `src/b7response/unfold.py`). Reproduce with:
+
+```
+b7response unfold data/measured/HighPowerConditioning08122026_10mm_run.h5 \
+  --channel a b \
+  --matrix neutron=results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV.npz \
+  --matrix gamma=results/matrices/response_matrix_gamma_gamma_0.1-3MeV_25keV.npz
+```
+
+The run: 11053 s high-power conditioning, generator power-stepping
+20-120 mA / 100-120 kV, actuator at 10 mm ("0 mm is at Pb12mm"), two
+active DAQ channels. The channels are **two different detectors** (rate
+correlation 0.94, count ratio ~4.3); both show diamond spectra and are
+unfolded with the B7 placeholder-geometry matrices.
+
+## Forward model
+
+* Two amplitude states per channel, fitted from the DT alpha peak
+  (the two-state finding of `docs/notes/decisions.md`, reproduced here):
+  channel a 90.8 / 84.7 mV/MeV (weights 0.51/0.49), channel b
+  116.8 / 107.7 mV/MeV (0.43/0.57). The response is the weighted sum of
+  the matrix mapped at each state's gain and within-state resolution.
+* Fit window: trigger + 5 mV up to a 9.2 MeV deposit at the high-state
+  gain. Counts above the window (~0.7 %, discharge pickup / pile-up at
+  these conditioning power levels) are excluded.
+* MLEM, 2000 iterations; Poisson-bootstrap errors (30 replicas).
+  Headline integrals move by ~1 % (total, DT band) between 300 and 2000
+  iterations; the D-D band by ~10 %; the gamma total by ~10 %.
+
+## Headline numbers (time-averaged over the 3.07 h run)
+
+| | channel a | channel b |
+|---|---|---|
+| neutron flux above 2.3 (2.6) MeV | 3.89e5 cm^-2 s^-1 | 1.06e5 cm^-2 s^-1 |
+| DT band 13-15.5 MeV | 2.18e5 | 6.13e4 |
+| DT line position | 13.9-14.1 MeV | 13.9-14.1 MeV |
+| D-D band 2-3 MeV (weak) | 5.1e4 | 1.2e4 |
+| gamma flux (constrained range) | 6.46e4 above 0.8 MeV | 1.33e4 above 1.0 MeV |
+| DT flux at peak power step | 3.8e5 | 1.1e5 |
+| chi2/ndof of the refit | 14.9 | 17.9 |
+
+The DT flux vs time (`dt_flux_time.png`) follows every power step:
+ROI rate divided by the ROI efficiency for the unfolded DT shape
+(1.13e-4 cm^2 for a, 1.11e-4 cm^2 for b; the ROIs sit on the alpha peak).
+
+## What this run cannot constrain
+
+* **X-rays (<= 120 keV)**: deposits stay below both triggers (50 / 75 mV).
+  No X-ray spectrum or flux can be derived; the tool refuses the xray
+  matrix. A dedicated low-threshold (or current-mode) run is needed.
+* **Neutrons below ~2.3 MeV**: carbon recoils fall below the trigger
+  (grey band in the plots). The D-D numbers rest on the top sliver of
+  the recoil distribution - treat as indicative.
+* **Gammas below ~0.8 MeV**: Compton electrons below the trigger.
+* chi2/ndof ~15 reflects real model limits at 6M-count statistics:
+  the two gain states drift within the run rather than being two fixed
+  values, and the sub-percent discharge-pickup contamination.

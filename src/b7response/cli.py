@@ -92,6 +92,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="write spectra + pulse list npz here")
     p.add_argument("--seed", type=int, default=0)
 
+    p = sub.add_parser("unfold", help="measured h5 -> incident flux (MLEM)")
+    p.add_argument("h5", help="raw PicoDAQ .h5 file")
+    p.add_argument("--channel", nargs="+", default=["a"], help="channels")
+    p.add_argument("--matrix", action="append", default=[],
+                   metavar="KIND=NPZ", help="neutron=..., gamma=...")
+    p.add_argument("--out-dir", help="default results/unfold/<h5 stem>")
+    p.add_argument("--search-mv", nargs=2, type=float,
+                   metavar=("LO", "HI"), help="alpha-peak search window")
+    p.add_argument("--inc-rebin", action="append", default=[],
+                   metavar="KIND=K", help="merge K incident bins (default 4)")
+    p.add_argument("--dep-max-mev", type=float, default=9.2,
+                   help="upper end of the modelled deposit range")
+    p.add_argument("--fit-lo-mv", type=float, help="default trigger + 5 mV")
+    p.add_argument("--rebin", type=int, default=16, help="ADC bins per fit bin")
+    p.add_argument("--max-iter", type=int, default=2000)
+    p.add_argument("--bootstrap", type=int, default=30)
+
     p = sub.add_parser("validate", help="physics checks 1-5 on dedicated runs")
     p.add_argument("--detector", default="config/detector/b7_placeholder.yaml")
     p.add_argument("--out-dir", default="runs/validate")
@@ -280,6 +297,42 @@ def main(argv: list[str] | None = None) -> int:
                                  **res.extras}),
             )
             print(f"written: {args.out}")
+    elif args.command == "unfold":
+        from pathlib import Path
+
+        from .matrix import ResponseMatrix
+        from .unfold import unfold_channel, write_outputs
+
+        matrices = {}
+        for spec in args.matrix:
+            kind, _, path = spec.partition("=")
+            matrices[kind] = ResponseMatrix.load(path)
+        if not matrices:
+            parser.error("give at least one --matrix KIND=NPZ")
+        inc_rebin = {"neutron": 4, "gamma": 4}
+        for spec in args.inc_rebin:
+            kind, _, k = spec.partition("=")
+            inc_rebin[kind] = int(k)
+        root = Path(args.out_dir or f"results/unfold/{Path(args.h5).stem}")
+        for ch in args.channel:
+            res = unfold_channel(
+                args.h5, ch, matrices,
+                search_mv=tuple(args.search_mv) if args.search_mv else None,
+                inc_rebin=inc_rebin, dep_max_mev=args.dep_max_mev,
+                fit_lo_mv=args.fit_lo_mv, rebin_factor=args.rebin,
+                max_iter=args.max_iter, n_boot=args.bootstrap,
+            )
+            summary = write_outputs(res, root / f"channel_{ch}")
+            states = ", ".join(
+                f"{s['gain_mv_per_mev']:.1f} mV/MeV (w {s['weight']:.2f})"
+                for s in summary["states"])
+            print(f"channel {ch}: states [{states}]  "
+                  f"chi2/ndof {summary['mlem']['chi2_ndof']:.2f} "
+                  f"({summary['mlem']['iterations']} iterations)")
+            for kind, k in summary["kinds"].items():
+                print(f"  {kind}: {k['flux_mean_cm2_s']:.4e} "
+                      f"+- {k['flux_mean_err_cm2_s']:.1e} cm^-2 s^-1 mean flux")
+            print(f"  outputs: {root / f'channel_{ch}'}")
     elif args.command == "validate":
         from .validate import run_validation
 

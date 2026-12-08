@@ -62,3 +62,28 @@ alpha peak (98.2 mV/MeV for the 0209 acquisition, 106.0 for the later
 campaigns); the empirical gain-vs-rate hook in the pulse-train model stays
 a constant; modelling the second amplitude state (e.g. a two-component
 response or a CCE tail) is future work for the owner, flagged in check 8.
+
+## Unfolding the 08 Dec high-power run (new task, 2026-12-08)
+`b7response unfold` inverts a measured PicoDAQ h5 spectrum to incident
+fluence with MLEM over the absolute matrices. Decisions:
+- **Two-state forward model.** The 08 Dec conditioning run reproduces the
+  two amplitude states on BOTH channels (a: 90.8/84.7 mV/MeV, b:
+  116.8/107.7; separations 6.6/7.7 %), so the forward operator is the
+  weighted sum of the matrix mapped at each state's gain and width. The
+  states are fitted per channel from the alpha peak inside an inflated
+  DAQ-ROI window, bounded to 2-13 % separation and <4.5 % width so the
+  three-alpha edge cannot masquerade as a state.
+- **Channel b is a second detector** (count ratio 4.3, rate correlation
+  0.94), unfolded with the same placeholder B7 matrices until the owner
+  says what it is.
+- **X-rays are refused**: <=120 keV deposits are below both triggers.
+  Neutrons below ~2.3 MeV and gammas below ~0.8 MeV are reported as
+  unconstrained (sensitivity < 5 % of max), not as zero flux.
+- **Fit window** ends at a 9.2 MeV deposit: the ~0.7 % of counts above it
+  are discharge pickup / pile-up (conditioning run), present on both
+  channels and not reproducible by any incident spectrum in 1-16 MeV.
+- IAEA G4NDL-format ENDF-B-VIII.1 and JEFF-4.0 (from the owner's manual
+  download, staged under data/nuclear/ with the auxiliary G4NDL folders
+  the IAEA README requires) re-run the full neutron grid for a library
+  systematic on the unfolded flux; runs 20261208_neutron_endfb81 and
+  _jeff40.
