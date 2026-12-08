@@ -1,0 +1,20 @@
+name: b7-geant4
+channels:
+  - conda-forge
+dependencies:
+  # GEANT4 11.5.0 without Qt visualisation; pulls the standard data packages
+  # (G4NDL 4.7.1 among them) as dependencies.
+  - geant4=11.5.0=noqt*
+  # Build toolchain for g4/ (b7sim)
+  - cmake>=3.28
+  - cxx-compiler
+  - make
+  # Python side
+  - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - pyyaml
+  - h5py
+  - pytest
+  - pip

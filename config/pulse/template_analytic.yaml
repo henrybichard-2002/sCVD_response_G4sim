@@ -1,0 +1,10 @@
+# Analytic pulse template for the Cx-L broadband amplifier output, used until a
+# measured Picoscope trace is supplied (then template_measured.yaml replaces it).
+# Shape: fast linear rise, exponential core giving the FWHM, slower exponential tail.
+name: template_analytic
+kind: analytic
+rise_ns: 2.0                 # placeholder: Cx-L is a ~2 GHz broadband amp
+fwhm_ns: 10.0                # placeholder
+tail_ns: 25.0                # placeholder tail time constant
+polarity: positive
+ac_coupling_tau_us: 0.0      # 0 = AC baseline shift off until a value is known

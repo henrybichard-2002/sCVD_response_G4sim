@@ -1,0 +1,13 @@
+name: gamma_0.1-3MeV_25keV
+particle: gamma
+incident:
+  emin_mev: 0.1
+  emax_mev: 3.0
+  bin_mev: 0.025           # 116 columns
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.010
+histories_per_column: 1000000
+direction: [0, 0, 1]

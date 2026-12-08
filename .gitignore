@@ -1,0 +1,17 @@
+# Build artefacts
+g4/build/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Bulky, re-creatable run outputs (config/plots/report stay tracked)
+runs/*/events/
+runs/*/logs/
+runs/*/matrix/
+
+# Fetched nuclear data libraries (tools/fetch-hp-library recreates them)
+data/nuclear/*/
+
+# Raw DAQ captures
+*.pdaq
