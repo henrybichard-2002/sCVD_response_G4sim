@@ -157,6 +157,10 @@ def run_grid(
             import os
 
             env = dict(os.environ)
+            # neutron ParticleHP reads G4NEUTRONHPDATA; G4PARTICLEHPDATA
+            # only covers charged-particle HP. Set both so the override
+            # actually switches the neutron library.
+            env["G4NEUTRONHPDATA"] = str(Path(hp_library).resolve())
             env["G4PARTICLEHPDATA"] = str(Path(hp_library).resolve())
         with open(log_path, "w") as log:
             result = subprocess.run(
