@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--threads", type=int, default=0, help="0 = all cores")
     p.add_argument("--histories", type=int, help="override histories per column")
     p.add_argument("--max-columns", type=int, help="run only the first N columns")
+    p.add_argument("--hp-library", help="G4PARTICLEHPDATA path (IAEA library)")
 
     p = sub.add_parser("build-matrix", help="events -> response matrix npz")
     p.add_argument("run_dir")
@@ -105,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             threads=args.threads,
             histories=args.histories,
             max_columns=args.max_columns,
+            hp_library=args.hp_library,
         )
         print(f"run complete: {run_dir}")
     elif args.command == "build-matrix":

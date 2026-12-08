@@ -74,6 +74,7 @@ def run_grid(
     histories: int | None = None,
     max_columns: int | None = None,
     base_seed: int = 20261208,
+    hp_library: str | Path | None = None,
 ) -> Path:
     """Run every column of the grid; skip columns whose sidecar already exists.
 
@@ -151,9 +152,16 @@ def run_grid(
         macro_path = run_dir / "logs" / f"{prefix}.mac"
         macro_path.write_text(macro)
         log_path = run_dir / "logs" / f"{prefix}.log"
+        env = None
+        if hp_library:
+            import os
+
+            env = dict(os.environ)
+            env["G4PARTICLEHPDATA"] = str(Path(hp_library).resolve())
         with open(log_path, "w") as log:
             result = subprocess.run(
-                [str(b7sim), str(macro_path)], stdout=log, stderr=subprocess.STDOUT
+                [str(b7sim), str(macro_path)], stdout=log,
+                stderr=subprocess.STDOUT, env=env,
             )
         if result.returncode != 0:
             raise RuntimeError(f"b7sim failed for {prefix}; see {log_path}")
