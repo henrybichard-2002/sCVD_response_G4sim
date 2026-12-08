@@ -44,6 +44,37 @@ def main(argv: list[str] | None = None) -> int:
                    metavar=("NOISE_KEV", "RELATIVE"),
                    help="apply Gaussian resolution before the windows")
 
+    p = sub.add_parser("import-data", help="copy measured runs into data/measured")
+    p.add_argument("--source", default="/mnt/c/Users/Romul/Analysis/DATA")
+    p.add_argument("--dest", default="data/measured")
+    p.add_argument("--runs", nargs="*", help="run names; default: all")
+
+    p = sub.add_parser("gain-trend", help="alpha-peak centroid/width vs rate")
+    p.add_argument("--measured", default="data/measured")
+    p.add_argument("--out-dir", default="results/gain_trend")
+
+    p = sub.add_parser("compare", help="overlay a measured run with a simulated spectrum")
+    p.add_argument("run", help="measured run directory")
+    p.add_argument("--sim", required=True, help="pulse-train output npz")
+    p.add_argument("--gain", type=float, default=100.0, help="true mV/MeV")
+    p.add_argument("--out", help="plot path (default runs/compare_<run>.png)")
+
+    p = sub.add_parser("field-run", help="approach 2: b7sim samples the mixed field")
+    p.add_argument("--components", required=True)
+    p.add_argument("--detector", default="config/detector/b7_placeholder.yaml")
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--threads", type=int, default=0)
+    p.add_argument("--live-time", type=float)
+    p.add_argument("--seed", type=int, default=20261208)
+
+    p = sub.add_parser("field-compare", help="check 7: field run vs pulse-train")
+    p.add_argument("field_run_dir")
+    p.add_argument("--daq", required=True)
+    p.add_argument("--pulse", default="config/pulse/template_analytic.yaml")
+    p.add_argument("--matrix", action="append", default=[], metavar="KIND=NPZ")
+    p.add_argument("--out", help="write both spectra to this npz")
+    p.add_argument("--seed", type=int, default=0)
+
     p = sub.add_parser("pulse-train", help="rates -> recorded spectrum via DAQ model")
     p.add_argument("--components", required=True)
     p.add_argument("--daq", required=True)
@@ -112,6 +143,85 @@ def main(argv: list[str] | None = None) -> int:
             print("threshold_mev,efficiency_cm2,error_cm2")
             for lo, e, s in efficiency_vs_threshold(rm, tuple(args.inc_window)):
                 print(f"{lo:.3f},{e:.6e},{s:.2e}")
+    elif args.command == "import-data":
+        from .measured import import_runs
+
+        index = import_runs(args.source, args.dest, runs=args.runs)
+        print(f"index rebuilt: {index}")
+    elif args.command == "gain-trend":
+        from .measured import gain_trend
+
+        result = gain_trend(args.measured, out_dir=args.out_dir)
+        drop = {k: v for k, v in result.items() if k != "runs"}
+        print(json.dumps(drop, indent=2))
+        print(f"{len(result['runs'])} runs with a usable alpha peak; "
+              f"details in {args.out_dir}/gain_trend.csv")
+    elif args.command == "compare":
+        import numpy as np
+
+        from .measured import load_run
+
+        run = load_run(args.run)
+        with np.load(args.sim) as f:
+            edges_mv = f["edges_mv"]
+            sim = f["spectrum_all"].astype(float)
+            sim_info = json.loads(str(f["info"]))
+        sim_rate = sim / sim_info["duration_s"]
+        # The measured amplitude axis is already mV; --gain only matters for
+        # MeV comparisons elsewhere.
+        meas_rate_density, _ = np.histogram(run.amplitude_mv, bins=edges_mv,
+                                            weights=run.counts / run.duration_s)
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+
+        plt.rcParams.update({"font.family": "serif", "axes.grid": True})
+        centers = 0.5 * (edges_mv[:-1] + edges_mv[1:])
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.step(centers, meas_rate_density, where="mid",
+                label=f"measured {run.name}")
+        ax.step(centers, sim_rate, where="mid", label="simulated (pulse-train)")
+        ax.axvspan(*run.roi_mv, alpha=0.1, label="ROI")
+        ax.set_yscale("log")
+        ax.set_xlabel("pulse height [mV]")
+        ax.set_ylabel("rate [counts/s/bin]")
+        ax.legend()
+        fig.tight_layout()
+        out = args.out or f"runs/compare_{run.name}.png"
+        fig.savefig(out, dpi=150)
+        roi_sel = (centers >= run.roi_mv[0]) & (centers <= run.roi_mv[1])
+        print(f"measured ROI rate: {meas_rate_density[roi_sel].sum():.4f} c/s, "
+              f"simulated: {sim_rate[roi_sel].sum():.4f} c/s")
+        print(f"plot: {out}")
+    elif args.command == "field-run":
+        from .field import run_field
+
+        run_dir = run_field(
+            args.components, args.detector, args.run_dir,
+            threads=args.threads, live_time_s=args.live_time, seed=args.seed,
+        )
+        print(f"field run complete: {run_dir}")
+    elif args.command == "field-compare":
+        from .config import load_yaml
+        from .daqmodel import DaqSettings
+        from .field import field_compare
+        from .matrix import ResponseMatrix
+        from .pulse import PulseTemplate
+
+        matrices = {}
+        for spec in args.matrix:
+            kind, _, path = spec.partition("=")
+            matrices[kind] = ResponseMatrix.load(path)
+        daq = DaqSettings.from_yaml(load_yaml(args.daq))
+        pulse_cfg = load_yaml(args.pulse)
+        template = PulseTemplate.from_yaml(pulse_cfg, daq.sample_interval_ns)
+        report = field_compare(
+            args.field_run_dir, matrices, daq, template,
+            ac_tau_us=pulse_cfg.get("ac_coupling_tau_us", 0.0),
+            seed=args.seed, out_npz=args.out,
+        )
+        print(json.dumps(report, indent=2))
     elif args.command == "pulse-train":
         import numpy as np
 

@@ -112,7 +112,33 @@ def simulate(
         edep_mev[sel] = comp.sample_deposits_mev(int(sel.sum()), rng)
 
     gain = daq.gain_mv_per_mev * (gain_function(total_rate) if gain_function else 1.0)
-    amp_mv = edep_mev * gain
+    return process_arrivals(
+        t, edep_mev * gain, comp_idx, daq, template, duration_s,
+        ac_tau_us=ac_tau_us, rng=rng,
+        extras={"total_rate_hz": float(total_rate), "gain_mv_per_mev": gain},
+    )
+
+
+def process_arrivals(
+    t: np.ndarray,
+    amp_mv: np.ndarray,
+    comp_idx: np.ndarray,
+    daq: DaqSettings,
+    template: PulseTemplate,
+    duration_s: float,
+    ac_tau_us: float = 0.0,
+    rng: np.random.Generator | None = None,
+    extras: dict | None = None,
+) -> TrainResult:
+    """DAQ response to a given arrival list (times ns, amplitudes mV, sorted
+    by time). Used by simulate() and, with true GEANT4 event times, by
+    field-compare."""
+    rng = rng or np.random.default_rng()
+    t = np.asarray(t, float)
+    amp_mv = np.asarray(amp_mv, float)
+    comp_idx = np.asarray(comp_idx)
+    n_arrivals = len(t)
+    duration_ns = duration_s * 1e9
 
     # AC-coupling baseline just before each arrival: b_k = -(1/tau) *
     # sum_{j<k} S_j exp(-(t_k - t_j)/tau), S_j = amplitude x template area.
@@ -200,5 +226,5 @@ def simulate(
         deadtime_fraction=min(dead_ns_total / duration_ns, 1.0),
         pileup_fraction=pile_frac,
         single_event_heights_mv=single,
-        extras={"total_rate_hz": float(total_rate), "gain_mv_per_mev": gain},
+        extras=extras or {},
     )

@@ -33,6 +33,9 @@ G4double B7Config::halfSizeMm = 8.0;
 G4double B7Config::z0Mm = -50.0;
 G4ThreeVector B7Config::direction = G4ThreeVector(0, 0, 1);
 
+std::vector<G4String> B7Config::fieldComponents;
+G4double B7Config::liveTimeS = 1.0;
+
 G4String B7Config::outputDir = ".";
 G4String B7Config::prefix = "events";
 
@@ -66,6 +69,11 @@ B7Config::B7Config() {
   fGunMsg->DeclareProperty("halfSizeMm", halfSizeMm);
   fGunMsg->DeclareProperty("z0Mm", z0Mm);
   fGunMsg->DeclareProperty("direction", direction);
+
+  fGunMsg->DeclareMethod(
+      "addComponent", &B7Config::AddFieldComponent,
+      "Add a field-mode component: name|particle|rate_hz|cdf_path|geom");
+  fGunMsg->DeclareProperty("liveTimeS", liveTimeS);
 
   fOutMsg = std::make_unique<G4GenericMessenger>(this, "/b7/out/", "Event output");
   fOutMsg->DeclareProperty("dir", outputDir);

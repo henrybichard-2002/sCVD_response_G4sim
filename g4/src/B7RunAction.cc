@@ -90,6 +90,12 @@ void B7RunAction::EndOfRunAction(const G4Run* run) {
     << "  \"particle\": \"" << B7Config::particle << "\",\n"
     << "  \"emin_mev\": " << B7Config::eminMeV << ",\n"
     << "  \"emax_mev\": " << B7Config::emaxMeV << ",\n"
+    << "  \"live_time_s\": " << B7Config::liveTimeS << ",\n"
+    << "  \"field_components\": [";
+  for (std::size_t i = 0; i < B7Config::fieldComponents.size(); ++i) {
+    j << (i ? ", " : "") << '"' << B7Config::fieldComponents[i] << '"';
+  }
+  j << "],\n"
     << "  \"histories\": " << run->GetNumberOfEvent() << ",\n"
     << "  \"n_events\": " << bytes / sizeof(B7EventRecord) << ",\n"
     << "  \"beam_area_cm2\": " << B7Config::BeamAreaCm2() << ",\n"

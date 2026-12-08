@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Fetch an IAEA-converted particle-HP library (https://nds.iaea.org/geant4)
+# into data/nuclear/<name> and copy in the auxiliary G4NDL folders the IAEA
+# instructions require. Usage:
+#   tools/fetch-hp-library ENDFB-VIII.0 [URL]
+# The URL defaults to the IAEA download path for the named library; pass it
+# explicitly if the site layout changed. Then run a column with
+#   G4PARTICLEHPDATA=$PWD/data/nuclear/<name> b7sim <macro>
+set -euo pipefail
+
+NAME="${1:?library name, e.g. ENDFB-VIII.0}"
+URL="${2:-https://nds.iaea.org/geant4/libraries/${NAME}.tar.gz}"
+DEST="$(dirname "$0")/../data/nuclear/${NAME}"
+
+if [ -d "$DEST" ] && [ -n "$(ls -A "$DEST" 2>/dev/null)" ]; then
+  echo "already present: $DEST"
+  exit 0
+fi
+mkdir -p "$DEST"
+echo "downloading $URL ..."
+curl -fL --retry 3 -o "$DEST/../${NAME}.tar.gz" "$URL"
+tar -xzf "$DEST/../${NAME}.tar.gz" -C "$DEST" --strip-components=1
+rm -f "$DEST/../${NAME}.tar.gz"
+
+# IAEA libraries ship only neutron data; the auxiliary folders (ThermalScattering,
+# JENDL high-energy, etc.) come from the installed G4NDL.
+G4NDL="${G4NEUTRONHPDATA:-}"
+if [ -z "$G4NDL" ] && command -v geant4-config >/dev/null; then
+  G4NDL="$(geant4-config --prefix)/share/Geant4/data/$(ls "$(geant4-config --prefix)/share/Geant4/data" | grep '^NDL' | head -1)"
+fi
+if [ -n "$G4NDL" ] && [ -d "$G4NDL" ]; then
+  for sub in ThermalScattering; do
+    if [ -d "$G4NDL/$sub" ] && [ ! -d "$DEST/$sub" ]; then
+      cp -r "$G4NDL/$sub" "$DEST/"
+      echo "copied auxiliary $sub from $G4NDL"
+    fi
+  done
+fi
+echo "done: $DEST"

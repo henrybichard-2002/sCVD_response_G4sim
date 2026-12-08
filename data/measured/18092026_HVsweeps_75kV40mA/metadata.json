@@ -1,0 +1,29 @@
+{
+    "active channels": [
+        true,
+        false,
+        false,
+        false
+    ],
+    "device id": "E20213",
+    "duration [s]": 1837.903959896,
+    "rosy notes": "HV sweeps 18092026\n40mA 75kV\n5min warmup\n30min Runtime\n750-1000 ROI thresh",
+    "save time": "Fri Sep 18 11:48:49 2026",
+    "start time": "Fri Sep 18 11:17:44 2026",
+    "trigger list": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "channel a_polarity": "positive",
+    "channel a_pulse window [ns]": 2048,
+    "channel a_range": "1V",
+    "channel a_range [mV]": 1000,
+    "channel a_roi [mV]": [
+        749.9060668945312,
+        999.874755859375
+    ],
+    "channel a_total counts": 764032,
+    "channel a_trigger [mV]": 25.0
+}

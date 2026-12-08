@@ -1,0 +1,29 @@
+{
+    "active channels": [
+        true,
+        false,
+        false,
+        false
+    ],
+    "device id": "E20213",
+    "duration [s]": 1670.025755432,
+    "rosy notes": "Steady Run @90kV 40mA\n50mV threshold\nrestart\n",
+    "save time": "Thu Sep  3 10:11:00 2026",
+    "start time": "Thu Sep  3 09:43:10 2026",
+    "trigger list": [
+        true,
+        true,
+        true,
+        true
+    ],
+    "channel a_polarity": "positive",
+    "channel a_pulse window [ns]": 4096,
+    "channel a_range": "1V",
+    "channel a_range [mV]": 1000,
+    "channel a_roi [mV]": [
+        749.9060668945312,
+        1099.9375610351562
+    ],
+    "channel a_total counts": 51301,
+    "channel a_trigger [mV]": 25.0
+}

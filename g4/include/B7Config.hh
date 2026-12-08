@@ -4,6 +4,7 @@
 #include "G4ThreeVector.hh"
 #include "globals.hh"
 #include <memory>
+#include <vector>
 
 class G4GenericMessenger;
 
@@ -46,12 +47,23 @@ class B7Config {
   static G4double z0Mm;            // source plane z (crystal centre is z = 0)
   static G4ThreeVector direction;
 
+  // --- field mode ---
+  // One component per /b7/field/addComponent call, spec string:
+  //   name|particle|rate_hz|cdf_table_path|geom
+  // geom: "parallel" (grid-style plane) or "iso_box:cx,cy,cz,hx,hy,hz" (mm,
+  // isotropic emission from a box region). The CDF table holds ascending
+  // rows "e_mev cdf" for inverse-transform sampling.
+  static std::vector<G4String> fieldComponents;
+  static G4double liveTimeS;
+
   // --- output ---
   static G4String outputDir;
   static G4String prefix;
 
   static G4double BeamAreaCm2();
   static G4String GeometryHash();  // FNV-1a 64-bit over all geometry params
+
+  void AddFieldComponent(G4String spec) { fieldComponents.push_back(spec); }
 
  private:
   std::unique_ptr<G4GenericMessenger> fDetMsg, fGunMsg, fOutMsg;

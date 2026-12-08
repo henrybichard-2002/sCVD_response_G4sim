@@ -1,0 +1,29 @@
+{
+    "active channels": [
+        true,
+        false,
+        false,
+        false
+    ],
+    "device id": "E20213",
+    "duration [s]": 2412.91463367,
+    "rosy notes": "this run was taken for ~40min in a DT reactor in H4 operating at 90kVand 40mA. \n35mV threshold\ntesting to see timing and trigger information",
+    "save time": "Wed Sep  2 16:05:41 2026",
+    "start time": "Wed Sep  2 15:25:28 2026",
+    "trigger list": [
+        true,
+        true,
+        true,
+        true
+    ],
+    "channel a_polarity": "positive",
+    "channel a_pulse window [ns]": 2048,
+    "channel a_range": "1V",
+    "channel a_range [mV]": 1000,
+    "channel a_roi [mV]": [
+        374.8902587890625,
+        999.874755859375
+    ],
+    "channel a_total counts": 67213,
+    "channel a_trigger [mV]": 35.0
+}

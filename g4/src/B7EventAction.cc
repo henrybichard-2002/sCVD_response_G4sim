@@ -1,5 +1,6 @@
 #include "B7EventAction.hh"
 #include "B7DetectorConstruction.hh"
+#include "B7FieldSource.hh"
 #include "B7RunAction.hh"
 
 #include "G4Event.hh"
@@ -28,5 +29,10 @@ void B7EventAction::EndOfEventAction(const G4Event* event) {
   rec.time_ns = static_cast<float>(vertex->GetT0() / ns);
   rec.channel = fChannel;
   rec.flags = fEscape ? 1 : 0;
+  // Field mode: component index in bits 8..14 (0 means "not field mode").
+  if (B7FieldSource::lastComponent >= 0) {
+    rec.flags |= static_cast<std::int16_t>(
+        ((B7FieldSource::lastComponent + 1) & 0x7F) << 8);
+  }
   fRun->Append(rec);
 }
