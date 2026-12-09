@@ -58,3 +58,13 @@ ROI rate divided by the ROI efficiency for the unfolded DT shape
 * chi2/ndof ~15 reflects real model limits at 6M-count statistics:
   the two gain states drift within the run rather than being two fixed
   values, and the sub-percent discharge-pickup contamination.
+
+## Library systematic (ENDF-B-VIII.1, 09 Dec)
+
+Re-unfolding with the neutron matrix produced from the IAEA ENDF-B-VIII.1
+G4NDL translation shifts the constrained totals by < 0.3 %, the DT band
+by -1.4 % (a) / -1.9 % (b), the weakly-constrained D-D band by 3-8 %,
+and the constrained gamma flux by +2.5 % (a) / +0.1 % (b). Matrix-level
+total-response ratios sit at 1.006-1.020 across 1-16 MeV with ~4 %
+column statistics. Details: results/matrices/library_comparison.json;
+JEFF-4.0 follows when its grid completes.
