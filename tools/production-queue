@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate b7-geant4
+set -euo pipefail
+cd /home/Romulus1/B7Response
+D=config/detector/b7_placeholder.yaml
+echo "=== 1/4 resume JEFF-4.0 neutron grid"
+python -m b7response.cli run-grid --grid config/grids/neutron_1-16MeV_25keV.yaml \
+  --detector $D --run-dir runs/20261208_neutron_jeff40 --hp-library data/nuclear/JEFF-4.0
+echo "=== 2/4 gamma 0.1-10 MeV, 4e6/col"
+python -m b7response.cli run-grid --grid config/grids/gamma_0.1-10MeV_25keV.yaml \
+  --detector $D --run-dir runs/20261209_gamma_prod10MeV
+echo "=== 3/4 xray 1-500 keV, 4e6/col"
+python -m b7response.cli run-grid --grid config/grids/xray_1-500keV_1keV.yaml \
+  --detector $D --run-dir runs/20261209_xray_prod500keV
+echo "=== 4/4 neutron 1-16 MeV, 8e6/col"
+python -m b7response.cli run-grid --grid config/grids/neutron_1-16MeV_25keV.yaml \
+  --detector $D --histories 8000000 --run-dir runs/20261209_neutron_prod8M
+echo QUEUE_DONE

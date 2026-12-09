@@ -21,3 +21,6 @@ data/nuclear/*/
 
 # Windows alternate-data-stream droppings
 *Zone.Identifier
+
+# Production-queue log (tools/production-queue)
+runs/production_queue.log
