@@ -1,28 +1,64 @@
 {
-  "baseline": "G4NDL 4.7.1 (results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV.npz, 2e6/col)",
-  "library": "ENDF-B-VIII.1 (IAEA G4NDL translation, runs/20261208_neutron_endfb81, 2e6/col)",
-  "matrix_level": {
+ "baseline": "G4NDL 4.7.1 (results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV.npz, 2e6/col)",
+ "libraries": {
+  "ENDF-B-VIII.1": {
+   "source": "ENDF-B-VIII.1 (IAEA G4NDL translation, runs/20261208_neutron_endfb81, 2e6/col)",
+   "matrix_level": {
     "total_response_ratio_band_means": {
-      "1-4 MeV": 1.0135,
-      "4-8 MeV": 1.0197,
-      "8-12 MeV": 1.0137,
-      "12-16 MeV": 1.0058
+     "1-4 MeV": 1.0135,
+     "4-8 MeV": 1.0197,
+     "8-12 MeV": 1.0137,
+     "12-16 MeV": 1.0058
     },
     "column_stat_error": "~4 % per 25 keV column at 2e6 histories"
-  },
-  "unfold_shift_08dec_run": {
+   },
+   "unfold_shift_08dec_run": {
     "channel_a": {
-      "constrained_total_pct": 0.21,
-      "dt_band_pct": -1.42,
-      "dd_band_pct": -3.33,
-      "gamma_constrained_pct": 2.49
+     "constrained_total_pct": 0.21,
+     "dt_band_pct": -1.42,
+     "dd_band_pct": -3.33,
+     "gamma_constrained_pct": 2.49
     },
     "channel_b": {
-      "constrained_total_pct": -0.08,
-      "dt_band_pct": -1.93,
-      "dd_band_pct": 8.27,
-      "gamma_constrained_pct": 0.13
+     "constrained_total_pct": -0.08,
+     "dt_band_pct": -1.93,
+     "dd_band_pct": 8.27,
+     "gamma_constrained_pct": 0.13
     }
+   }
   },
-  "note": "JEFF-4.0 pending (grid resuming). First library runs on 08 Dec were a no-op (G4PARTICLEHPDATA vs G4NEUTRONHPDATA, fixed in 8b8211a)."
+  "JEFF-4.0": {
+   "source": "JEFF-4.0 (IAEA G4NDL translation, runs/20261208_neutron_jeff40, 2e6/col)",
+   "matrix_level": {
+    "total_response_ratio_band_means": {
+     "1-4 MeV": 1.0134,
+     "4-8 MeV": 1.0151,
+     "8-12 MeV": 1.0095,
+     "12-16 MeV": 1.0195
+    },
+    "column_stat_error": "~4 % per 25 keV column at 2e6 histories",
+    "shape_at_14MeV": {
+     "alpha_peak_7.5-9.2MeV_dep": 0.994,
+     "continuum_3-7.5MeV_dep": 1.134,
+     "low_0.5-3MeV_dep": 1.008
+    }
+   },
+   "unfold_shift_08dec_run": {
+    "channel_a": {
+     "constrained_total_pct": -3.13,
+     "dt_band_pct": -7.41,
+     "dd_band_pct": 5.64,
+     "gamma_constrained_pct": 2.83
+    },
+    "channel_b": {
+     "constrained_total_pct": -3.75,
+     "dt_band_pct": -10.9,
+     "dd_band_pct": 11.82,
+     "gamma_constrained_pct": -2.6
+    }
+   },
+   "interpretation": "DT shift driven by +13 % 12C breakup-continuum response at 14 MeV (new JEFF-4.0 carbon evaluation); alpha peak unchanged. MLEM attributes the measured continuum to fewer DT neutrons."
+  }
+ },
+ "note": "First library runs on 08 Dec were a no-op (G4PARTICLEHPDATA vs G4NEUTRONHPDATA, fixed in 8b8211a)."
 }

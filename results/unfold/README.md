@@ -66,5 +66,18 @@ G4NDL translation shifts the constrained totals by < 0.3 %, the DT band
 by -1.4 % (a) / -1.9 % (b), the weakly-constrained D-D band by 3-8 %,
 and the constrained gamma flux by +2.5 % (a) / +0.1 % (b). Matrix-level
 total-response ratios sit at 1.006-1.020 across 1-16 MeV with ~4 %
-column statistics. Details: results/matrices/library_comparison.json;
-JEFF-4.0 follows when its grid completes.
+column statistics. Details: results/matrices/library_comparison.json.
+
+## Library systematic (JEFF-4.0, 10 Dec)
+
+JEFF-4.0 is a larger systematic than ENDF-B-VIII.1. Matrix-level
+total-response ratios are similar (1.010-1.020), but the response *shape*
+at 14 MeV differs: the alpha peak is unchanged (ratio 0.994) while the
+12C breakup continuum (3-7.5 MeV deposits) carries +13 % response -
+JEFF-4.0's new carbon evaluation. MLEM then needs fewer DT neutrons to
+explain the measured continuum: DT band -7.4 % (a) / -10.9 % (b),
+constrained totals -3.1 % / -3.8 %, D-D +6 / +12 % (weakly constrained),
+gamma +2.8 % / -2.6 %. Treat the G4NDL-vs-JEFF spread (~10 % on DT) as
+the honest library uncertainty on the DT band until the 12C evaluations
+are reconciled; the committed headline numbers remain G4NDL 4.7.1.
+Details: results/matrices/library_comparison.json.
