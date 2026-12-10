@@ -22,8 +22,8 @@
   ],
   "mlem": {
     "iterations": 2000,
-    "chi2": 5847.470896973329,
-    "chi2_ndof": 14.917017594319717,
+    "chi2": 5724.077467268299,
+    "chi2_ndof": 14.602238436908927,
     "states": {
       "search_mv": [
         571.9350312500001,
@@ -43,40 +43,40 @@
   },
   "kinds": {
     "neutron": {
-      "fluence_total_cm2": 5034192269.237067,
-      "fluence_total_err_cm2": 78481438.43390599,
-      "flux_mean_cm2_s": 455459.14826824405,
-      "flux_mean_err_cm2_s": 7100.46164156353,
-      "constrained_above_mev": 2.3,
-      "flux_constrained_cm2_s": 388666.8731495554,
-      "flux_constrained_err_cm2_s": 2547.925034500567,
+      "fluence_total_cm2": 4548886854.072554,
+      "fluence_total_err_cm2": 38546455.43475601,
+      "flux_mean_cm2_s": 411552.0467474088,
+      "flux_mean_err_cm2_s": 3487.4186010647677,
+      "constrained_above_mev": 2.2,
+      "flux_constrained_cm2_s": 376845.7806461106,
+      "flux_constrained_err_cm2_s": 2608.8302514396105,
       "dt_band_mev": [
         13.0,
         15.5
       ],
-      "dt_fluence_cm2": 2404531645.8495607,
-      "dt_fluence_err_cm2": 21239903.793877423,
-      "dt_flux_mean_cm2_s": 217545.5121360815,
+      "dt_fluence_cm2": 2436817401.1901073,
+      "dt_fluence_err_cm2": 20207460.548685078,
+      "dt_flux_mean_cm2_s": 220466.5055829271,
       "dd_band_mev": [
         2.0,
         3.0
       ],
-      "dd_fluence_cm2": 563644098.8334714,
-      "dd_fluence_err_cm2": 31652521.534985457,
-      "dd_flux_mean_cm2_s": 50994.647691519414
+      "dd_fluence_cm2": 376943596.085761,
+      "dd_fluence_err_cm2": 24105757.027002476,
+      "dd_flux_mean_cm2_s": 34103.268217923716
     },
     "gamma": {
-      "fluence_total_cm2": 1106422662.279227,
-      "fluence_total_err_cm2": 385883561.6079904,
-      "flux_mean_cm2_s": 100101.52501838205,
-      "flux_mean_err_cm2_s": 34912.09491037723,
-      "constrained_above_mev": 0.7999999999999999,
-      "flux_constrained_cm2_s": 64565.30956219202,
-      "flux_constrained_err_cm2_s": 837.4419957112154
+      "fluence_total_cm2": 1941397821.3646872,
+      "fluence_total_err_cm2": 320163127.98933095,
+      "flux_mean_cm2_s": 175644.3438944357,
+      "flux_mean_err_cm2_s": 28966.161358596008,
+      "constrained_above_mev": 0.8,
+      "flux_constrained_cm2_s": 150985.64646336072,
+      "flux_constrained_err_cm2_s": 750.7084515787892
     }
   },
-  "roi_efficiency_dt_cm2": 0.00011300943370777392,
-  "dt_flux_peak_cm2_s": 379466.8456106368,
+  "roi_efficiency_dt_cm2": 0.0001116048164817988,
+  "dt_flux_peak_cm2_s": 384242.6759451463,
   "caveats": [
     "channels a and b are both B7 diamonds (owner-confirmed, Dec 2026); matrices use the placeholder housing geometry pending the datasheet",
     "x-ray (<=120 keV) deposits lie below the trigger: not constrained",

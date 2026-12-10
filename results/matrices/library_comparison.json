@@ -1,5 +1,5 @@
 {
- "baseline": "G4NDL 4.7.1 (results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV.npz, 2e6/col)",
+ "baseline": "G4NDL 4.7.1 (results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV_2e6.npz, 2e6/col; production matrix is the 8e6 version)",
  "libraries": {
   "ENDF-B-VIII.1": {
    "source": "ENDF-B-VIII.1 (IAEA G4NDL translation, runs/20261208_neutron_endfb81, 2e6/col)",

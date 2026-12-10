@@ -7,7 +7,7 @@ see `src/b7response/unfold.py`). Reproduce with:
 b7response unfold data/measured/HighPowerConditioning08122026_10mm_run.h5 \
   --channel a b \
   --matrix neutron=results/matrices/response_matrix_neutron_neutron_1-16MeV_25keV.npz \
-  --matrix gamma=results/matrices/response_matrix_gamma_gamma_0.1-3MeV_25keV.npz
+  --matrix gamma=results/matrices/response_matrix_gamma_gamma_0.1-10MeV_25keV.npz
 ```
 
 The run: 11053 s high-power conditioning, generator power-stepping
@@ -32,15 +32,28 @@ be B7 diamonds of the same geometry, so one set of matrices serves both.
 
 ## Headline numbers (time-averaged over the 3.07 h run)
 
+Final matrix set (10 Dec): neutron 8e6 histories/column, gamma grid
+extended to 0.1-10 MeV (4e6/col).
+
 | | channel a | channel b |
 |---|---|---|
-| neutron flux above 2.3 (2.6) MeV | 3.89e5 cm^-2 s^-1 | 9.84e4 cm^-2 s^-1 |
-| DT band 13-15.5 MeV | 2.18e5 | 6.13e4 |
+| neutron flux above 2.2 (2.6) MeV | 3.77e5 cm^-2 s^-1 | 9.49e4 cm^-2 s^-1 |
+| DT band 13-15.5 MeV | 2.21e5 | 6.14e4 |
 | DT line position | 13.9-14.1 MeV | 13.9-14.1 MeV |
-| D-D band 2-3 MeV (weak) | 5.1e4 | 1.2e4 |
-| gamma flux (constrained range) | 6.46e4 above 0.8 MeV | 1.33e4 above 1.0 MeV |
+| D-D band 2-3 MeV (weak) | 3.4e4 | 9.6e3 |
+| gamma flux (constrained range) | 1.51e5 above 0.8 MeV | 3.32e4 above 1.0 MeV |
+|   of which 0.8-3 MeV | 5.1e4 | 1.1e4 |
+|   of which 3-10 MeV (new grid) | 1.0e5 | 2.2e4 |
 | DT flux at peak power step | 3.8e5 | 1.1e5 |
-| chi2/ndof of the refit | 14.9 | 17.9 |
+| chi2/ndof of the refit | 14.6 | 16.2 |
+
+Versus the first matrix set (neutron 2e6, gamma capped at 3 MeV): DT band
+stable (+1.4 % / +0.2 %), constrained neutron totals -3 %, D-D down ~25 %
+(weakly constrained, as flagged). The big mover is gamma: the 0.1-3 MeV
+grid forced all gamma counts into <= 3 MeV bins; with the grid extended
+to 10 MeV, two thirds of the gamma flux lands at 3-10 MeV (capture /
+inelastic lines: H 2.22, 12C 4.44, 16O/16N 6.13, Fe ~7.6 MeV region).
+The earlier gamma totals were therefore biased low; use these.
 
 The DT flux vs time (`dt_flux_time.png`) follows every power step:
 ROI rate divided by the ROI efficiency for the unfolded DT shape

@@ -91,3 +91,22 @@ fluence with MLEM over the absolute matrices. Decisions:
   the IAEA README requires) re-run the full neutron grid for a library
   systematic on the unfolded flux; runs 20261208_neutron_endfb81 and
   _jeff40.
+
+## 2026-12-10: final production matrix set (extended grids, higher stats)
+
+* Grids per owner request (09 Dec): gamma extended to 0.1-10 MeV (25 keV,
+  396 cols, 4e6/col) so capture/inelastic lines sit inside the grid;
+  X-ray extended to 1-500 keV (1 keV, 499 cols, 4e6/col; 1 keV lower edge
+  represents "from 0" - below that nothing reaches the crystal); neutron
+  rerun at 8e6/col (4x statistics). All on geometry e95beb410d350316.
+* 8e6 neutron matrix consistent with the 2e6 baseline (total-response
+  ratio 1.0002, rms 2.4 % = column stats). Baseline kept as
+  *_2e6.npz for the library comparisons.
+* Re-unfold of the 08 Dec run with the final set: DT band stable; the
+  gamma constrained flux rises x2.3-2.5 because two thirds of it sits at
+  3-10 MeV, which the old 3 MeV cap could not represent. Earlier gamma
+  totals were biased low by construction.
+* JEFF-4.0 systematic (10 Dec): DT band -7/-11 % via +13 % 12C
+  breakup-continuum response at 14 MeV (alpha peak unchanged). G4NDL-vs-
+  JEFF spread (~10 %) quoted as the DT-band library uncertainty.
+* Matrices merged into DiamondAnalysis (matrices/ + provenance README).
