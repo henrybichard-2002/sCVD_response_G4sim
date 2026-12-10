@@ -1,0 +1,19 @@
+# Extended X-ray response grid (owner request 09 Dec 2026): 1-500 keV.
+# The lower edge stays 1 keV: photons below ~1 keV do not reach the
+# crystal through any realistic window and sit below the EM transport
+# cuts, so "from 0" is represented by the 1 keV start. Deposited grid
+# refined to 2 keV bins (detector sigma at 100 keV is ~2 keV), upper
+# edge 0.6 MeV comfortably above the largest possible deposit.
+name: xray_1-500keV_1keV
+particle: gamma
+incident:
+  emin_mev: 0.001
+  emax_mev: 0.500
+  bin_mev: 0.001           # 499 columns
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 0.6
+  bin_mev: 0.002
+histories_per_column: 4000000
+direction: [0, 0, 1]

@@ -4,7 +4,7 @@
   "histories_per_column": 2000000,
   "threads": 32,
   "base_seed": 20261208,
-  "git_commit": "8b8211a591491515d17c202f59e059928c1cf167",
+  "git_commit": "755efcac01962dc63bb007d78cf4a093b550b377",
   "b7sim": "/home/Romulus1/B7Response/g4/build/b7sim",
-  "started": "2026-12-09T12:22:05"
+  "started": "2026-12-09T12:26:54"
 }

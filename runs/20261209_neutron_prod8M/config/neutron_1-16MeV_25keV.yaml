@@ -1,0 +1,14 @@
+# Neutron response grid matching the existing diamond_response field grid.
+name: neutron_1-16MeV_25keV
+particle: neutron
+incident:
+  emin_mev: 1.0
+  emax_mev: 16.0
+  bin_mev: 0.025           # 600 columns
+  sampling: uniform        # uniform within bin (alternative: centre)
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.010
+histories_per_column: 2000000
+direction: [0, 0, 1]       # normal incidence on the front face

@@ -1,0 +1,17 @@
+# Extended gamma response grid (owner request 09 Dec 2026): capture gammas
+# (H 2.22 MeV, Fe ~7.6 MeV, 16N 6.13 MeV) now fall inside the grid instead
+# of being folded into whatever bins mimic them. 4x the production
+# statistics of the 0.1-3 MeV grid.
+name: gamma_0.1-10MeV_25keV
+particle: gamma
+incident:
+  emin_mev: 0.1
+  emax_mev: 10.0
+  bin_mev: 0.025           # 396 columns
+  sampling: uniform
+deposited:
+  emin_mev: 0.0
+  emax_mev: 16.0
+  bin_mev: 0.010
+histories_per_column: 4000000
+direction: [0, 0, 1]

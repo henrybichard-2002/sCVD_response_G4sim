@@ -1,0 +1,14 @@
+{
+  "grid": "gamma_0.1-10MeV_25keV",
+  "particle": "gamma",
+  "n_columns": 396,
+  "histories_per_column": 4000000,
+  "columns_run": 396,
+  "columns_skipped": 0,
+  "wall_s": 24135.3,
+  "finished": "2026-12-09T21:10:25",
+  "geometry_hash": "e95beb410d350316",
+  "physics_list": "QGSP_BIC_HP_EMZ+G4IonElasticPhysics+StepLimiter",
+  "hp_library": "/home/Romulus1/miniconda3/envs/b7-geant4/share/Geant4/data/NDL4.7.1",
+  "beam_area_cm2": 4.6225
+}
